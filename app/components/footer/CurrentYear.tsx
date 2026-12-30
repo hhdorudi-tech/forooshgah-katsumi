@@ -1,0 +1,15 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+export default function CurrentYear() {
+  const [year, setYear] = useState<number | null>(null);
+
+  useEffect(() => {
+    setYear(new Date().getFullYear());
+  }, []);
+
+  if (year === null) return <>۲۰۲۶</>;
+
+  return <>{year.toLocaleString("fa-IR")}</>;
+}
